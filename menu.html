@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Menu</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: #f8f9fa;
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .menu-header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .menu-header h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .menu-header p {
+            font-size: 18px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .menu-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .info-item {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 12px 25px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .menu-content {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .menu-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .sidebar {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+
+        .category-nav {
+            list-style: none;
+        }
+
+        .category-nav li {
+            margin-bottom: 12px;
+        }
+
+        .category-nav a {
+            display: block;
+            padding: 15px;
+            color: #2c3e50;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: all 0.3s;
+            font-weight: 500;
+            border-left: 4px solid transparent;
+        }
+
+        .category-nav a:hover,
+        .category-nav a.active {
+            background: #f8f9fa;
+            border-left-color: #3498db;
+            color: #3498db;
+        }
+
+        .restaurant-info {
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .restaurant-info h3 {
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+
+        .contact-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            color: #7f8c8d;
+        }
+
+        .contact-info i {
+            color: #3498db;
+            width: 20px;
+        }
+
+        .whatsapp-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: #25D366;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 15px;
+            text-align: center;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .whatsapp-btn:hover {
+            background: #128C7E;
+            transform: translateY(-2px);
+        }
+
+        .menu-section {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+        }
+
+        .menu-section h2 {
+            color: #3498db;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #3498db;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .menu-items {
+            display: grid;
+            gap: 20px;
+        }
+
+        .menu-item {
+            display: flex;
+            gap: 25px;
+            padding: 25px;
+            border: 1px solid #e9ecef;
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border-color: #3498db;
+        }
+
+        .item-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 10px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .item-details {
+            flex: 1;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .item-header h3 {
+            font-size: 22px;
+            color: #2c3e50;
+            margin-right: 15px;
+        }
+
+        .item-price {
+            font-size: 22px;
+            font-weight: 700;
+            color: #3498db;
+            white-space: nowrap;
+        }
+
+        .item-description {
+            color: #7f8c8d;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .item-ingredients {
+            color: #95a5a6;
+            font-size: 14px;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .item-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .item-badges {
+            display: flex;
+            gap: 10px;
+        }
+
+        .badge {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge.category {
+            background: #e8f4fc;
+            color: #3498db;
+        }
+
+        .badge.availability {
+            background: #d5f4e6;
+            color: #27ae60;
+        }
+
+        .badge.unavailable {
+            background: #fadbd8;
+            color: #e74c3c;
+        }
+
+        .badge.prep-time {
+            background: #fef5e7;
+            color: #f39c12;
+        }
+
+        .order-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .order-btn:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        .order-btn.unavailable {
+            background: #95a5a6;
+            cursor: not-allowed;
+        }
+
+        .order-btn.unavailable:hover {
+            background: #7f8c8d;
+            transform: none;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: #7f8c8d;
+            margin-top: 50px;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .back-to-admin {
+            display: inline-block;
+            margin-top: 20px;
+            color: #3498db;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .back-to-admin:hover {
+            text-decoration: underline;
+        }
+
+        .no-items {
+            text-align: center;
+            padding: 60px 20px;
+            color: #7f8c8d;
+        }
+
+        .no-items i {
+            font-size: 60px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 60px;
+            color: #7f8c8d;
+        }
+
+        .loading-spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #3498db;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .share-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            justify-content: center;
+        }
+
+        .share-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .share-btn.whatsapp {
+            background: #25D366;
+            color: white;
+        }
+
+        .share-btn.copy {
+            background: #3498db;
+            color: white;
+        }
+
+        .share-btn.print {
+            background: #7f8c8d;
+            color: white;
+        }
+
+        .share-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .currency-selector {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+
+        .currency-selector select {
+            border: 1px solid #dce0e4;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            background: white;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Currency Selector -->
+        <div class="currency-selector">
+            <select id="currencySelect" onchange="changeCurrency(this.value)">
+                <option value="usd">USD ($)</option>
+                <option value="iqd">IQD (د.ع)</option>
+                <option value="eur">EUR (€)</option>
+            </select>
+        </div>
+
+        <!-- Menu Header -->
+        <div class="menu-header" id="menuHeader">
+            <h1 id="menuTitle">Restaurant Menu</h1>
+            <p id="menuDescription">Welcome to our restaurant! Explore our delicious offerings.</p>
+            <div class="menu-info">
+                <div class="info-item">
+                    <i class="fas fa-eye"></i> Views: <span id="viewsCount">0</span>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-utensils"></i> Items: <span id="itemsCount">0</span>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-clock"></i> Updated: <span id="updatedTime">Just now</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Share Buttons -->
+        <div class="share-buttons">
+            <button class="share-btn whatsapp" onclick="shareOnWhatsApp()">
+                <i class="fab fa-whatsapp"></i> Share on WhatsApp
+            </button>
+            <button class="share-btn copy" onclick="copyMenuLink()">
+                <i class="fas fa-copy"></i> Copy Link
+            </button>
+            <button class="share-btn print" onclick="window.print()">
+                <i class="fas fa-print"></i> Print Menu
+            </button>
+        </div>
+
+        <div class="menu-content">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <h3>Categories</h3>
+                <ul class="category-nav" id="categoryNav">
+                    <!-- Categories will be loaded here -->
+                </ul>
+
+                <div class="restaurant-info">
+                    <h3>Contact & Order</h3>
+                    <div class="contact-info">
+                        <i class="fas fa-phone"></i>
+                        <span id="restaurantPhone">+964 750 239 1827</span>
+                    </div>
+                    <div class="contact-info">
+                        <i class="fas fa-clock"></i>
+                        <span>Open: 9 AM - 11 PM</span>
+                    </div>
+                    <div class="contact-info">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Restaurant Street, City</span>
+                    </div>
+                    
+                    <a href="https://wa.me/9647502391827" class="whatsapp-btn" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Order via WhatsApp
+                    </a>
+                    
+                    <p style="margin-top: 20px; font-size: 14px; color: #95a5a6;">
+                        Scan to view menu on mobile:
+                        <br>
+                        <img src="" alt="QR Code" id="menuQR" style="width: 120px; height: 120px; margin-top: 10px; display: none;">
+                    </p>
+                </div>
+            </div>
+
+            <!-- Main Menu Content -->
+            <div id="menuContent">
+                <div class="loading" id="loadingIndicator">
+                    <div class="loading-spinner"></div>
+                    <p>Loading menu...</p>
+                </div>
+                
+                <div id="menuSections">
+                    <!-- Menu sections will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>© 2024 Restaurant Name. All rights reserved.</p>
+            <p>This menu is automatically updated. Prices are subject to change.</p>
+            <a href="#" onclick="goBack()" class="back-to-admin">
+                <i class="fas fa-arrow-left"></i> Back to Admin Panel
+            </a>
+        </div>
+    </div>
+
+    <!-- QR Code Library -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.0/build/qrcode.min.js"></script>
+    <script>
+        // Global variables
+        let currentCurrency = localStorage.getItem('menuCurrency') || 'usd';
+        let currentMenu = null;
+        let exchangeRates = {
+            usd: 1,
+            iqd: 1300,
+            eur: 0.92
+        };
+
+        // Get menu ID from URL
+        function getMenuIdFromURL() {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get('menu') || localStorage.getItem('lastMenuId');
+        }
+
+        // Load menu data
+        function loadMenu() {
+            const menuId = getMenuIdFromURL();
+            
+            if (!menuId) {
+                showNoMenuMessage();
+                return;
+            }
+
+            // Get menu from localStorage (from admin panel)
+            const menuData = localStorage.getItem('menuLink');
+            
+            if (menuData) {
+                try {
+                    const menu = JSON.parse(menuData);
+                    
+                    // Check if menu ID matches
+                    if (menu.id === menuId) {
+                        currentMenu = menu;
+                        displayMenu(menu);
+                        incrementMenuViews();
+                    } else {
+                        showNoMenuMessage();
+                    }
+                } catch (e) {
+                    console.error('Error parsing menu data:', e);
+                    showNoMenuMessage();
+                }
+            } else {
+                showNoMenuMessage();
+            }
+        }
+
+        // Display menu
+        function displayMenu(menu) {
+            // Update header
+            document.getElementById('menuTitle').textContent = menu.title || 'Restaurant Menu';
+            document.getElementById('menuDescription').textContent = menu.description || 'Welcome to our restaurant!';
+            
+            // Apply theme color
+            if (menu.color) {
+                document.querySelector('.menu-header').style.background = `linear-gradient(135deg, ${menu.color}, ${darkenColor(menu.color, 20)})`;
+                document.querySelectorAll('.menu-section h2').forEach(h2 => {
+                    h2.style.color = menu.color;
+                    h2.style.borderBottomColor = menu.color;
+                });
+                document.querySelectorAll('.item-price').forEach(price => {
+                    price.style.color = menu.color;
+                });
+                document.querySelectorAll('.category-nav a.active').forEach(link => {
+                    link.style.borderLeftColor = menu.color;
+                    link.style.color = menu.color;
+                });
+            }
+
+            // Update stats
+            document.getElementById('viewsCount').textContent = menu.views || 0;
+            document.getElementById('itemsCount').textContent = menu.foodItems?.length || 0;
+            
+            const updatedTime = new Date(menu.updatedAt || menu.generatedAt);
+            document.getElementById('updatedTime').textContent = formatTimeAgo(updatedTime);
+
+            // Group items by category
+            const categorized = {};
+            menu.foodItems?.forEach(item => {
+                if (!categorized[item.category]) {
+                    categorized[item.category] = [];
+                }
+                categorized[item.category].push(item);
+            });
+
+            // Generate category navigation
+            const categoryNav = document.getElementById('categoryNav');
+            categoryNav.innerHTML = '';
+            
+            for (const category in categorized) {
+                const categoryName = getCategoryName(category);
+                categoryNav.innerHTML += `
+                    <li>
+                        <a href="#${category}" onclick="scrollToCategory('${category}')">
+                            ${categoryName} (${categorized[category].length})
+                        </a>
+                    </li>
+                `;
+            }
+
+            // Generate menu sections
+            const menuSections = document.getElementById('menuSections');
+            menuSections.innerHTML = '';
+            
+            for (const category in categorized) {
+                const categoryName = getCategoryName(category);
+                
+                let sectionHTML = `
+                    <div class="menu-section" id="${category}">
+                        <h2>${categoryName}</h2>
+                        <div class="menu-items">
+                `;
+
+                categorized[category].forEach(item => {
+                    const showImages = menu.showImages !== false;
+                    const showPrices = menu.showPrices !== false;
+                    
+                    sectionHTML += `
+                        <div class="menu-item">
+                            ${showImages && item.image ? `
+                                <div class="item-image">
+                                    <img src="${item.image}" alt="${item.name}">
+                                </div>
+                            ` : ''}
+                            
+                            <div class="item-details">
+                                <div class="item-header">
+                                    <h3>${item.name}</h3>
+                                    ${showPrices ? `
+                                        <div class="item-price">${formatPrice(item.price, currentCurrency)}</div>
+                                    ` : ''}
+                                </div>
+                                
+                                ${item.description ? `
+                                    <div class="item-description">${item.description}</div>
+                                ` : ''}
+                                
+                                ${item.ingredients && item.ingredients.length > 0 ? `
+                                    <div class="item-ingredients">
+                                        Ingredients: ${item.ingredients.join(', ')}
+                                    </div>
+                                ` : ''}
+                                
+                                <div class="item-footer">
+                                    <div class="item-badges">
+                                        <span class="badge category">${getCategoryName(item.category)}</span>
+                                        
+                                        ${item.available !== false ? `
+                                            <span class="badge availability">Available</span>
+                                        ` : `
+                                            <span class="badge unavailable">Unavailable</span>
+                                        `}
+                                        
+                                        ${item.prepTime ? `
+                                            <span class="badge prep-time">${item.prepTime} min</span>
+                                        ` : ''}
+                                    </div>
+                                    
+                                    <button class="order-btn ${item.available === false ? 'unavailable' : ''}" 
+                                            onclick="orderItem('${item.id}')"
+                                            ${item.available === false ? 'disabled' : ''}>
+                                        ${item.available === false ? 'Unavailable' : 'Order Now'}
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                sectionHTML += `
+                        </div>
+                    </div>
+                `;
+
+                menuSections.innerHTML += sectionHTML;
+            }
+
+            // Hide loading indicator
+            document.getElementById('loadingIndicator').style.display = 'none';
+            menuSections.style.display = 'block';
+
+            // Generate QR code
+            generateQRCode();
+        }
+
+        // Format price based on currency
+        function formatPrice(price, currency = currentCurrency) {
+            const convertedPrice = price * exchangeRates[currency];
+            const symbols = {
+                usd: '$',
+                iqd: 'د.ع ',
+                eur: '€'
+            };
+            
+            if (currency === 'iqd') {
+                return symbols[currency] + Math.round(convertedPrice).toLocaleString();
+            }
+            
+            return symbols[currency] + convertedPrice.toFixed(2);
+        }
+
+        // Get category display name
+        function getCategoryName(category) {
+            const categories = {
+                'appetizers': 'Appetizers',
+                'main_course': 'Main Course',
+                'desserts': 'Desserts',
+                'beverages': 'Beverages'
+            };
+            return categories[category] || category;
+        }
+
+        // Format time ago
+        function formatTimeAgo(date) {
+            const now = new Date();
+            const diffMs = now - date;
+            const diffMins = Math.floor(diffMs / 60000);
+            const diffHours = Math.floor(diffMs / 3600000);
+            const diffDays = Math.floor(diffMs / 86400000);
+
+            if (diffMins < 1) return 'Just now';
+            if (diffMins < 60) return `${diffMins} minute${diffMins > 1 ? 's' : ''} ago`;
+            if (diffHours < 24) return `${diffHours} hour${diffHours > 1 ? 's' : ''} ago`;
+            if (diffDays < 7) return `${diffDays} day${diffDays > 1 ? 's' : ''} ago`;
+            
+            return date.toLocaleDateString();
+        }
+
+        // Darken color for gradient
+        function darkenColor(color, percent) {
+            let r = parseInt(color.substring(1, 3), 16);
+            let g = parseInt(color.substring(3, 5), 16);
+            let b = parseInt(color.substring(5, 7), 16);
+
+            r = Math.floor(r * (100 - percent) / 100);
+            g = Math.floor(g * (100 - percent) / 100);
+            b = Math.floor(b * (100 - percent) / 100);
+
+            return `#${r.toString(16).padStart(2, '0')}${g.toString(16).padStart(2, '0')}${b.toString(16).padStart(2, '0')}`;
+        }
+
+        // Scroll to category
+        function scrollToCategory(categoryId) {
+            const element = document.getElementById(categoryId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+                
+                // Update active category in nav
+                document.querySelectorAll('.category-nav a').forEach(link => {
+                    link.classList.remove('active');
+                });
+                event.target.classList.add('active');
+            }
+        }
+
+        // Change currency
+        function changeCurrency(currency) {
+            currentCurrency = currency;
+            localStorage.setItem('menuCurrency', currency);
+            
+            // Update all prices
+            document.querySelectorAll('.item-price').forEach(priceElement => {
+                const itemId = priceElement.closest('.menu-item').dataset.itemId;
+                // You would need to store the original price to recalculate
+                // For now, we'll reload the menu
+            });
+            
+            // Reload menu with new currency
+            if (currentMenu) {
+                displayMenu(currentMenu);
+            }
+        }
+
+        // Order item
+        function orderItem(itemId) {
+            const item = currentMenu?.foodItems?.find(i => i.id === itemId);
+            if (!item) return;
+
+            const phoneNumber = '9647502391827';
+            const message = encodeURIComponent(
+                `Hello! I would like to order:\n\n` +
+                `Item: ${item.name}\n` +
+                `Price: ${formatPrice(item.price, currentCurrency)}\n` +
+                `Quantity: 1\n\n` +
+                `Please confirm availability and delivery time.`
+            );
+            
+            window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
+        }
+
+        // Share on WhatsApp
+        function shareOnWhatsApp() {
+            const message = encodeURIComponent(`Check out the menu: ${window.location.href}`);
+            window.open(`https://wa.me/?text=${message}`, '_blank');
+        }
+
+        // Copy menu link
+        function copyMenuLink() {
+            navigator.clipboard.writeText(window.location.href)
+                .then(() => alert('Menu link copied to clipboard!'))
+                .catch(() => {
+                    // Fallback for older browsers
+                    const input = document.createElement('input');
+                    input.value = window.location.href;
+                    document.body.appendChild(input);
+                    input.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(input);
+                    alert('Menu link copied to clipboard!');
+                });
+        }
+
+        // Generate QR code
+        function generateQRCode() {
+            const qrContainer = document.getElementById('menuQR');
+            if (qrContainer && currentMenu) {
+                QRCode.toCanvas(qrContainer, window.location.href, {
+                    width: 120,
+                    height: 120,
+                    margin: 1,
+                    color: {
+                        dark: '#2c3e50',
+                        light: '#ffffff'
+                    }
+                }, function(error) {
+                    if (error) console.error(error);
+                });
+                qrContainer.style.display = 'block';
+            }
+        }
+
+        // Increment menu views
+        function incrementMenuViews() {
+            if (currentMenu) {
+                currentMenu.views = (currentMenu.views || 0) + 1;
+                localStorage.setItem('menuLink', JSON.stringify(currentMenu));
+                document.getElementById('viewsCount').textContent = currentMenu.views;
+            }
+        }
+
+        // Show no menu message
+        function showNoMenuMessage() {
+            document.getElementById('loadingIndicator').style.display = 'none';
+            document.getElementById('menuSections').innerHTML = `
+                <div class="no-items">
+                    <i class="fas fa-utensils"></i>
+                    <h2>Menu Not Found</h2>
+                    <p>This menu link is no longer available or hasn't been generated yet.</p>
+                    <p>Please contact the restaurant for more information.</p>
+                </div>
+            `;
+        }
+
+        // Go back to admin
+        function goBack() {
+            if (document.referrer && document.referrer.includes('admin')) {
+                window.history.back();
+            } else {
+                window.location.href = 'index.html'; // Change to your admin panel filename
+            }
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set currency selector
+            document.getElementById('currencySelect').value = currentCurrency;
+            
+            // Load menu
+            loadMenu();
+            
+            // Update active category on scroll
+            window.addEventListener('scroll', function() {
+                const sections = document.querySelectorAll('.menu-section');
+                const scrollPos = window.scrollY + 100;
+                
+                sections.forEach(section => {
+                    if (scrollPos >= section.offsetTop && scrollPos < section.offsetTop + section.offsetHeight) {
+                        const categoryId = section.id;
+                        document.querySelectorAll('.category-nav a').forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === `#${categoryId}`) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
